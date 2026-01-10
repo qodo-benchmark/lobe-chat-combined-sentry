@@ -217,17 +217,16 @@ export class TopicModel {
         .returning();
 
       // For each newly created topic, update the topicId of associated messages
-      await Promise.all(
-        createdTopics.map(async (topic, index) => {
-          const messageIds = topicParams[index].messages;
-          if (messageIds && messageIds.length > 0) {
-            await tx
-              .update(messages)
-              .set({ topicId: topic.id })
-              .where(and(eq(messages.userId, this.userId), inArray(messages.id, messageIds)));
-          }
-        }),
-      );
+      for (let index = 0; index < createdTopics.length; index++) {
+        const topic = createdTopics[index];
+        const messageIds = topicParams[index].messages;
+        if (messageIds && messageIds.length > 0) {
+          await tx
+            .update(messages)
+            .set({ topicId: topic.id })
+            .where(and(eq(messages.userId, this.userId), inArray(messages.id, messageIds)));
+        }
+      }
 
       return createdTopics;
     });
