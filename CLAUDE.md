@@ -15,7 +15,7 @@ read @.cursor/rules/project-structure.mdc
 ### Git Workflow
 
 - The current release branch is `next` instead of `main` until v2.0.0 is officially released
-- use rebase for git pull
+- use merge for git pull
 - git commit message should prefix with gitmoji
 - git branch name format example: tj/feat/feature-name
 - use .github/PULL_REQUEST_TEMPLATE.md to generate pull request description
