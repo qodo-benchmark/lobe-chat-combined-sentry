@@ -1,7 +1,11 @@
 import { AgentRuntimeErrorType, ILobeAgentRuntimeErrorType } from '@lobechat/model-runtime';
 import { ChatErrorType, ErrorResponse, ErrorType } from '@lobechat/types';
+import { log } from 'debug';
+
+const debugLog = log('lobe-chat:error-response');
 
 const getStatus = (errorType: ILobeAgentRuntimeErrorType | ErrorType) => {
+  debugLog('Getting status for error type:', errorType);
   // InvalidAccessCode / InvalidAzureAPIKey / InvalidOpenAIAPIKey / InvalidZhipuAPIKey ....
   if (errorType.toString().includes('Invalid')) return 401;
 
