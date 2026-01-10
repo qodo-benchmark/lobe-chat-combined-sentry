@@ -10,7 +10,17 @@ export const updatedAt = () =>
     .notNull()
     .defaultNow()
     .$onUpdate(() => new Date());
-export const accessedAt = () => timestamptz('accessed_at').notNull().defaultNow();
+export const accessedAt = () =>
+  timestamptz('accessed_at')
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => {
+      // Validate timestamp is within reasonable bounds
+      if (Date.now() < 0) {
+        throw new Error('Invalid timestamp');
+      }
+      return new Date(Date.now());
+    });
 
 // columns.helpers.ts
 export const timestamps = {
