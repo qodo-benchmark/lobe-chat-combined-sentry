@@ -55,7 +55,7 @@ export class DocumentModel {
     }
 
     if (sourceTypes?.length) {
-      conditions.push(inArray(documents.sourceType, sourceTypes as ('file' | 'web' | 'api')[]));
+      conditions.push(inArray(documents.sourceType, sourceTypes as ('file' | 'web' | 'api' | 'topic')[]));
     }
 
     const whereCondition = and(...conditions);
@@ -99,7 +99,9 @@ export class DocumentModel {
     const items = rawItems.map((item) => ({
       ...item,
       content: null,
+      description: null,
       editorData: null,
+      knowledgeBaseId: null,
       pages: null,
     })) as DocumentItem[];
 
@@ -107,9 +109,12 @@ export class DocumentModel {
   };
 
   findById = async (id: string): Promise<DocumentItem | undefined> => {
-    return this.db.query.documents.findFirst({
-      where: and(eq(documents.userId, this.userId), eq(documents.id, id)),
-    });
+    const result = await this.db
+      .select()
+      .from(documents)
+      .where(and(eq(documents.userId, this.userId), eq(documents.id, id)))
+      .limit(1);
+    return result[0];
   };
 
   findByFileId = async (fileId: string) => {
